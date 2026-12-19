@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d0c">
+  <title>SACRILÉGIO LITÚRGICO // Sistema</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">SACRILÉGIO <span>LITÚRGICO</span></a>
+    <div class="top-meta"><i class="status-dot"></i><span id="connectionLabel">SISTEMA PRONTO</span></div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="terminal-heading">
+        <p class="eyebrow">SISTEMA DE REGISTRO DE PERSONAGENS</p>
+        <h1>ACESSO <span>RESTRITO</span></h1>
+        <p class="muted">Entre com sua conta para acessar e administrar suas fichas.</p>
+      </div>
+      <div class="panel auth-panel">
+        <div class="panel-title">▣ &nbsp; IDENTIFICAÇÃO DO USUÁRIO</div>
+        <form id="authForm">
+          <label for="email">E-MAIL</label>
+          <input id="email" type="email" autocomplete="email" placeholder="usuario@email.com" required>
+          <label for="password">SENHA</label>
+          <input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+          <button id="authSubmit" class="primary-btn" type="submit">ENTRAR NO SISTEMA</button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+        <div class="auth-switch">
+          <span id="authModeText">Ainda não possui acesso?</span>
+          <button id="toggleAuth" class="text-btn" type="button">CRIAR CONTA</button>
+        </div>
+      </div>
+      <p class="footnote">SACRILÉGIO LITÚRGICO // ACESSO INDIVIDUAL</p>
+    </section>
+
+    <section id="appView" class="app-view hidden">
+      <aside class="sidebar panel">
+        <div class="panel-title">▤ &nbsp; MENU PRINCIPAL</div>
+        <button class="nav-btn active" data-page="characters">▣ &nbsp; PERSONAGENS</button>
+        <button class="nav-btn" data-page="new">＋ &nbsp; NOVA FICHA</button>
+        <div class="sidebar-bottom">
+          <p class="eyebrow">USUÁRIO CONECTADO</p>
+          <p id="userEmail" class="user-email"></p>
+          <button id="logoutBtn" class="secondary-btn">ENCERRAR SESSÃO</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-head">
+          <div><p class="eyebrow">SACRILÉGIO LITÚRGICO / ARQUIVO</p><h1 id="pageTitle">PERSONAGENS</h1></div>
+          <span class="live-tag"><i class="status-dot"></i> SESSÃO ATIVA</span>
+        </div>
+
+        <section id="charactersPage" class="page">
+          <div class="section-row"><p class="muted">REGISTROS VINCULADOS À SUA CONTA</p><button class="primary-btn compact" id="createCharacterBtn">＋ NOVA FICHA</button></div>
+          <div id="characterList" class="character-list"></div>
+          <p id="emptyState" class="empty-state">NENHUM PERSONAGEM REGISTRADO.</p>
+        </section>
+
+        <section id="formPage" class="page hidden">
+          <form id="characterForm" class="sheet-form">
+            <input id="characterId" type="hidden">
+            <div class="panel form-panel">
+              <div class="panel-title">01 &nbsp; IDENTIFICAÇÃO</div>
+              <div class="form-grid">
+                <div class="field wide"><label for="charName">NOME DO PERSONAGEM *</label><input id="charName" maxlength="60" required placeholder="Nome"></div>
+                <div class="field"><label for="charAge">IDADE</label><input id="charAge" type="number" min="0" max="999" placeholder="—"></div>
+                <div class="field"><label for="charOrigin">ORIGEM / OCUPAÇÃO</label><input id="charOrigin" maxlength="80" placeholder="—"></div>
+                <div class="field wide"><label for="charHistory">HISTÓRIA / ANOTAÇÕES</label><textarea id="charHistory" rows="3" placeholder="Anotações do personagem..."></textarea></div>
+              </div>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-title">02 &nbsp; ATRIBUTOS</div>
+              <div class="form-grid four">
+                <div class="field"><label for="strength">FORÇA</label><input id="strength" type="number" min="0" value="1"></div>
+                <div class="field"><label for="agility">AGILIDADE</label><input id="agility" type="number" min="0" value="1"></div>
+                <div class="field"><label for="vigor">VIGOR</label><input id="vigor" type="number" min="0" value="1"></div>
+                <div class="field"><label for="presence">PRESENÇA</label><input id="presence" type="number" min="0" value="1"></div>
+              </div>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-title">03 &nbsp; RECURSOS</div>
+              <div class="form-grid three">
+                <div class="field"><label for="life">VIDA ATUAL</label><input id="life" type="number" min="0" value="10"></div>
+                <div class="field"><label for="sanity">SANIDADE ATUAL</label><input id="sanity" type="number" min="0" value="10"></div>
+                <div class="field"><label for="effort">ESFORÇO ATUAL</label><input id="effort" type="number" min="0" value="10"></div>
+              </div>
+              <p class="hint">Os valores máximos e as regras de recuperação podem ser definidos depois, conforme o sistema.</p>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-title">04 &nbsp; RESISTÊNCIA E FADIGA DOS MEMBROS</div>
+              <p class="hint">Base provisória: Força + Vigor. Os campos são editáveis; dano e penalidades ainda não são calculados automaticamente.</p>
+              <div class="limb-grid">
+                <div class="limb-row"><strong>CABEÇA</strong><label>RESISTÊNCIA<input id="headMax" type="number" min="0" value="2"></label><label>FADIGA<input id="headFatigue" type="number" min="0" value="0"></label></div>
+                <div class="limb-row"><strong>TRONCO</strong><label>RESISTÊNCIA<input id="torsoMax" type="number" min="0" value="2"></label><label>FADIGA<input id="torsoFatigue" type="number" min="0" value="0"></label></div>
+                <div class="limb-row"><strong>BRAÇO ESQ.</strong><label>RESISTÊNCIA<input id="leftArmMax" type="number" min="0" value="2"></label><label>FADIGA<input id="leftArmFatigue" type="number" min="0" value="0"></label></div>
+                <div class="limb-row"><strong>BRAÇO DIR.</strong><label>RESISTÊNCIA<input id="rightArmMax" type="number" min="0" value="2"></label><label>FADIGA<input id="rightArmFatigue" type="number" min="0" value="0"></label></div>
+                <div class="limb-row"><strong>PERNA ESQ.</strong><label>RESISTÊNCIA<input id="leftLegMax" type="number" min="0" value="2"></label><label>FADIGA<input id="leftLegFatigue" type="number" min="0" value="0"></label></div>
+                <div class="limb-row"><strong>PERNA DIR.</strong><label>RESISTÊNCIA<input id="rightLegMax" type="number" min="0" value="2"></label><label>FADIGA<input id="rightLegFatigue" type="number" min="0" value="0"></label></div>
+              </div>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-title">05 &nbsp; PACTO E HABILIDADES</div>
+              <div class="form-grid">
+                <div class="field"><label for="entity">ENTIDADE / DEMÔNIO</label><input id="entity" maxlength="80" placeholder="—"></div>
+                <div class="field"><label for="pactType">TIPO DE PACTO</label><input id="pactType" maxlength="80" placeholder="Desejo, acordo, ritual..."></div>
+                <div class="field wide"><label for="pactTerms">TERMOS E PREÇO DO PACTO</label><textarea id="pactTerms" rows="3" placeholder="Condições, cobranças e consequências..."></textarea></div>
+                <div class="field wide"><label for="powers">PODERES E HABILIDADES</label><textarea id="powers" rows="3" placeholder="Descreva os poderes..."></textarea></div>
+              </div>
+            </div>
+
+            <div class="panel form-panel">
+              <div class="panel-title">06 &nbsp; COMBATE E EQUIPAMENTOS</div>
+              <div class="form-grid">
+                <div class="field wide"><label for="attacks">ATAQUES</label><textarea id="attacks" rows="3" placeholder="Nome, efeito, dano e observações..."></textarea></div>
+                <div class="field wide"><label for="equipment">EQUIPAMENTOS / INVENTÁRIO</label><textarea id="equipment" rows="3" placeholder="Itens carregados..."></textarea></div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="cancelForm" class="secondary-btn">CANCELAR</button>
+              <button type="submit" class="primary-btn">SALVAR FICHA</button>
+            </div>
+            <p id="formMessage" class="message" role="status"></p>
+          </form>
+        </section>
+      </section>
+    </section>
+  </main>
+  <footer>SACRILÉGIO LITÚRGICO <span>•</span> VERSÃO 0.1.0</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
